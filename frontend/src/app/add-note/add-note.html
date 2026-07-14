@@ -1,0 +1,49 @@
+<div class="form-container fade-in">
+  <div class="glass-card">
+    <div class="header">
+      <h2>Create New Note</h2>
+      <p class="subtitle">Add a new topic to your academic notebook</p>
+    </div>
+
+    <form (ngSubmit)="onSubmit()">
+      <div class="error-banner" *ngIf="errorMsg()">
+        <span>{{ errorMsg() }}</span>
+      </div>
+
+      <div class="form-group">
+        <label for="title">Title</label>
+        <input 
+          type="text" 
+          id="title" 
+          name="title" 
+          [(ngModel)]="title" 
+          placeholder="e.g. Data Structures & Algorithms" 
+          required 
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="description">Description</label>
+        <textarea 
+          id="description" 
+          name="description" 
+          [(ngModel)]="description" 
+          placeholder="Write down the key concepts, class notes, or study steps..." 
+          rows="8" 
+          required
+        ></textarea>
+      </div>
+
+      <div class="action-buttons">
+        <button type="button" (click)="onCancel()" class="btn-cancel">
+          Cancel
+        </button>
+        <button type="submit" [disabled]="loading()" class="btn-save">
+          <span *ngIf="!loading()">Save Note</span>
+          <span *ngIf="loading()">Saving...</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

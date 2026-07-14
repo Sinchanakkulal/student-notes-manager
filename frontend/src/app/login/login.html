@@ -1,0 +1,55 @@
+<div class="login-container fade-in">
+  <div class="glass-card">
+    <div class="header">
+      <div class="logo">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="logo-icon"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+      </div>
+      <h2>Student Notes Manager</h2>
+      <p class="subtitle">Access your academic notebook</p>
+    </div>
+
+    <form (ngSubmit)="onSubmit()" #loginForm="ngForm">
+      <div class="error-banner" *ngIf="errorMsg()">
+        <span>{{ errorMsg() }}</span>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <div class="input-wrapper">
+          <input 
+            type="email" 
+            id="email" 
+            name="email" 
+            [(ngModel)]="email" 
+            placeholder="admin@test.com" 
+            required 
+            #emailInput="ngModel"
+          />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <div class="input-wrapper">
+          <input 
+            type="password" 
+            id="password" 
+            name="password" 
+            [(ngModel)]="password" 
+            placeholder="••••••" 
+            required
+          />
+        </div>
+      </div>
+
+      <button type="submit" [disabled]="loading()" class="btn-login">
+        <span *ngIf="!loading()">Login</span>
+        <span *ngIf="loading()">Logging in...</span>
+      </button>
+    </form>
+    
+    <div class="helper-text">
+      Demo account: <code style="color: var(--accent);">admin@test.com</code> / <code style="color: var(--accent);">123456</code>
+    </div>
+  </div>
+</div>
